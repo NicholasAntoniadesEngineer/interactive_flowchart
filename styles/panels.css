@@ -1,0 +1,176 @@
+:root {
+  --panel-toggle-size: calc(var(--header-height) / 2 - var(--space-1));
+  --panel-toggle-icon: calc(var(--panel-toggle-size) * 0.7);
+  --panel-toggle-top: calc((var(--header-height) / 2 - var(--panel-toggle-size)) / 2);
+  --panel-toggle-gap: var(--space-1);
+  --panel-toggle-touch: 44px;
+  --panel-toggle-reach: calc((var(--panel-toggle-size) - var(--panel-toggle-touch)) / 2);
+  --panel-toggle-reserve: calc(var(--panel-toggle-size) + var(--space-2));
+  --panel-toggle-layer: 5;
+  --panel-rail: calc(var(--panel-toggle-size) + 2 * var(--panel-toggle-gap));
+}
+
+.panel-dock,
+.panel-toggle {
+  display: none;
+}
+
+.panel-toggle {
+  position: relative;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--panel-toggle-size);
+  block-size: var(--panel-toggle-size);
+  margin: 0;
+  padding: 0;
+  border: var(--line-width) solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface-chart);
+  color: var(--text-secondary);
+  cursor: default;
+  pointer-events: auto;
+  transition:
+    background-color var(--control-transition),
+    color var(--control-transition);
+
+  & .icon {
+    --icon-size: var(--panel-toggle-icon);
+  }
+
+  &:hover {
+    background: color-mix(in oklch, var(--surface-chart), var(--text-primary) var(--control-hover-mix));
+    color: var(--text-primary);
+  }
+
+  &:active {
+    background: color-mix(in oklch, var(--surface-chart), var(--text-primary) var(--control-active-mix));
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+}
+
+@media (any-pointer: coarse) {
+  .panel-toggle::before {
+    content: '';
+    position: absolute;
+    inset: var(--panel-toggle-reach);
+  }
+}
+
+.panel-dock--list {
+  position: sticky;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: var(--panel-toggle-layer);
+  grid-row: 1;
+  grid-column: 1;
+  justify-content: end;
+  align-items: start;
+  padding-block-start: var(--panel-toggle-top);
+  padding-inline-end: var(--panel-toggle-gap);
+  pointer-events: none;
+}
+
+.panel-toggle--editor {
+  position: absolute;
+  z-index: var(--panel-toggle-layer);
+  grid-row: 1;
+  grid-column: 2;
+  inset-block-start: var(--panel-toggle-top);
+  inset-inline-end: calc(var(--panel-toggle-gap) + env(safe-area-inset-right));
+}
+
+:root:is([data-shell-class='wide'], [data-shell-class='tablet']) {
+  .panel-dock {
+    display: flex;
+  }
+
+  .panel-toggle {
+    display: inline-grid;
+  }
+
+  .inspector-heading {
+    padding-inline-end: var(--panel-toggle-reserve);
+  }
+
+  @container inspector (width >= 36em) {
+    .inspector-footer {
+      padding-inline-end: calc(var(--inspector-gutter-end) + var(--panel-toggle-reserve));
+    }
+  }
+
+  &[data-list-collapsed='true'] {
+    .board {
+      grid-template-columns: var(--panel-rail) auto;
+    }
+
+    .board-corner,
+    .board-rows {
+      overflow: clip;
+
+      & > * {
+        visibility: hidden;
+      }
+    }
+
+    .board > .board-splitter {
+      display: none;
+    }
+
+    .panel-dock--list {
+      justify-content: center;
+      padding-inline-end: 0;
+    }
+  }
+}
+
+:root[data-shell-class='wide'][data-panel-position='bottom'] .panel-toggle--editor {
+  grid-row: 2;
+  grid-column: 1;
+}
+
+:root[data-shell-class='tablet'] .panel-toggle--editor {
+  grid-area: editor;
+}
+
+:root[data-shell-class='tablet'][data-editor-open='false'] .panel-toggle--editor {
+  display: none;
+}
+
+:root:is([data-shell-class='wide'], [data-shell-class='tablet'])[data-editor-collapsed='true'] {
+  .inspector {
+    overflow: hidden;
+
+    & > * {
+      display: none;
+    }
+  }
+
+  .panel-toggle--editor {
+    inset-block-start: var(--panel-toggle-gap);
+  }
+}
+
+:root[data-shell-class='wide'][data-editor-collapsed='true']:not([data-panel-position='bottom']) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) var(--panel-rail);
+  }
+
+  .panel-toggle--editor {
+    inset-block-start: var(--panel-toggle-top);
+    inset-inline-end: var(--panel-toggle-gap);
+  }
+}
+
+:root[data-shell-class='wide'][data-panel-position='bottom'][data-editor-collapsed='true'] .workspace {
+  grid-template-rows: minmax(0, 1fr) var(--panel-rail);
+}
+
+:root[data-shell-class='tablet'][data-editor-collapsed='true'] .inspector {
+  box-sizing: border-box;
+  block-size: var(--panel-rail);
+  padding-block-end: 0;
+}

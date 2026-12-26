@@ -1,0 +1,58 @@
+.toolbar {
+  --surface-raised: var(--surface-toolbar);
+}
+
+.board {
+  --surface-raised: var(--surface-chart);
+  --surface-band: var(--surface-chart-band);
+}
+
+.board-corner,
+.board-rows {
+  --surface-raised: var(--surface-list);
+}
+
+.board-rows .table-row {
+  --row-base: var(--surface-task);
+}
+
+.board-rows .table-row--phase {
+  --row-base: var(--surface-group);
+}
+
+.inspector {
+  --surface-raised: var(--surface-editor);
+  --surface-band: var(--surface-group);
+}
+
+:is(.toolbar, .inspector, .board-corner, .board-rows) :is(button, input, select, textarea, .button, .select, .menu) {
+  --surface-raised: var(--surface-chart);
+}
+
+.menu {
+  --surface-raised: var(--surface-chart);
+}
+
+@container app (width < 40em) {
+  @media (height >= 30em) {
+    .toolbar .menu {
+      --surface-raised: var(--surface-toolbar);
+    }
+
+    :is(.menu, .phone-bar) .segmented {
+      --surface-raised: var(--surface-segment);
+    }
+  }
+}
+
+@container app (width < 72em) {
+  @media (height < 30em) {
+    .toolbar .menu {
+      --surface-raised: var(--surface-toolbar);
+    }
+
+    .menu .segmented {
+      --surface-raised: var(--surface-segment);
+    }
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "format": "waterfall-chart",
+  "version": 6,
+  "id": "lara-finance-app",
+  "title": "Lara — Finance app roadmap",
+  "projectStart": "2026-11-16",
+  "skipWeekends": false,
+  "phases": [
+    {
+      "id": "plan",
+      "name": "Plan",
+      "color": "#3a6ff7",
+      "gapRows": 0
+    },
+    {
+      "id": "web",
+      "name": "Web app",
+      "color": "#0f9d8a",
+      "gapRows": 0
+    },
+    {
+      "id": "print",
+      "name": "Printable form",
+      "color": "#c2410c",
+      "gapRows": 0
+    },
+    {
+      "id": "engagement",
+      "name": "Engagement",
+      "color": "#be185d",
+      "gapRows": 0
+    },
+    {
+      "id": "pack",
+      "name": "One-year pack",
+      "color": "#b45309",
+      "gapRows": 0
+    },
+    {
+      "id": "apple",
+      "name": "Mac and iPhone",
+      "color": "#7c3aed",
+      "gapRows": 0
+    }
+  ],
+  "tasks": [
+    {
+      "id": "timeline",
+      "phaseId": "plan",
+      "parentId": null,
+      "name": "Agree timeline and project plan",
+      "owner": "Lara + Nick",
+      "durationDays": 2,
+      "startNoEarlierThan": null,
+      "dependsOn": [],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Walk through this chart with Lara and agree scope and order.",
+      "cost": ""
+    },
+    {
+      "id": "github",
+      "phaseId": "web",
+      "parentId": null,
+      "name": "Create GitHub account",
+      "owner": "Lara",
+      "durationDays": 1,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "timeline"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Holds the code. GitHub Pages terms exclude paid services, so the live app may be hosted on Cloudflare instead (free).",
+      "cost": "Free"
+    },
+    {
+      "id": "domain",
+      "phaseId": "web",
+      "parentId": null,
+      "name": "Buy domain name",
+      "owner": "Lara",
+      "durationDays": 1,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "github"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Cloudflare Registrar or Porkbun.",
+      "cost": "≈ $10.50/yr (.com)"
+    },
+    {
+      "id": "backend",
+      "phaseId": "web",
+      "parentId": null,
+      "name": "Register backend (Supabase or equivalent)",
+      "owner": "Lara",
+      "durationDays": 2,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "github"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Supabase recommended. Free projects pause after a week idle and have no backups; upgrade before real user data.",
+      "cost": "Free, then $25/mo"
+    },
+    {
+      "id": "online",
+      "phaseId": "web",
+      "parentId": null,
+      "name": "Move app online",
+      "owner": "Lara",
+      "durationDays": 2,
+      "startNoEarlierThan": "2026-11-25",
+      "dependsOn": [
+        "backend"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Replace browser storage with the backend, add sign-in, import existing data.",
+      "cost": ""
+    },
+    {
+      "id": "host",
+      "phaseId": "web",
+      "parentId": null,
+      "name": "Host app on the domain",
+      "owner": "Lara",
+      "durationDays": 2,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "online",
+        "domain"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "",
+      "cost": ""
+    },
+    {
+      "id": "web-live",
+      "phaseId": "web",
+      "parentId": null,
+      "name": "Web app live",
+      "owner": "Lara + Nick",
+      "durationDays": 0,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "host"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": true,
+      "notes": "",
+      "cost": ""
+    },
+    {
+      "id": "print-form",
+      "phaseId": "print",
+      "parentId": null,
+      "name": "Printable form",
+      "owner": "Lara",
+      "durationDays": 4,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "online"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Savings sheets with boxes for digits and a QR code identifying the page.",
+      "cost": ""
+    },
+    {
+      "id": "scan",
+      "phaseId": "print",
+      "parentId": null,
+      "name": "Scan form back into the app",
+      "owner": "Lara",
+      "durationDays": 8,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "print-form"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Photo or scan in, read the values, user confirms before they sync.",
+      "cost": ""
+    },
+    {
+      "id": "psychology",
+      "phaseId": "engagement",
+      "parentId": null,
+      "name": "Research psychology of returning users",
+      "owner": "Nick",
+      "durationDays": 3,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "timeline"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Weekly habits, streaks with free repair, fresh-start dates. Never rank people by money.",
+      "cost": ""
+    },
+    {
+      "id": "learning",
+      "phaseId": "engagement",
+      "parentId": null,
+      "name": "Learning section",
+      "owner": "Lara + Nick",
+      "durationDays": 5,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "psychology",
+        "online"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "",
+      "cost": ""
+    },
+    {
+      "id": "competition",
+      "phaseId": "engagement",
+      "parentId": null,
+      "name": "Competition with other people",
+      "owner": "Lara",
+      "durationDays": 5,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "learning"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Compete on behaviour (check-ins, % of own goal), not amounts.",
+      "cost": ""
+    },
+    {
+      "id": "routine",
+      "phaseId": "engagement",
+      "parentId": null,
+      "name": "Daily and weekly use",
+      "owner": "Lara",
+      "durationDays": 4,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "competition"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Reminders, weekly check-in, streaks.",
+      "cost": ""
+    },
+    {
+      "id": "pack-offer",
+      "phaseId": "pack",
+      "parentId": null,
+      "name": "Define one-year pack",
+      "owner": "Lara + Nick",
+      "durationDays": 2,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "timeline"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "What it includes and the price.",
+      "cost": ""
+    },
+    {
+      "id": "payments",
+      "phaseId": "pack",
+      "parentId": null,
+      "name": "Sell the one-year pack",
+      "owner": "Lara",
+      "durationDays": 4,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "pack-offer",
+        "host"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Stripe Payment Link or Checkout. Non-renewing.",
+      "cost": "≈ 1.5% + 20p per sale"
+    },
+    {
+      "id": "apple-account",
+      "phaseId": "apple",
+      "parentId": null,
+      "name": "Register Apple developer account",
+      "owner": "Lara",
+      "durationDays": 2,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "timeline"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Finance apps should be published by a company: needs a D-U-N-S number, which can take 1–2 weeks. Start early.",
+      "cost": "$99/yr"
+    },
+    {
+      "id": "iphone",
+      "phaseId": "apple",
+      "parentId": null,
+      "name": "iPhone app",
+      "owner": "Lara",
+      "durationDays": 15,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "web-live",
+        "apple-account"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Wrap the web app (Capacitor). Needs native features (scanner, notifications) to pass review. Sales in the app use Apple in-app purchase.",
+      "cost": ""
+    },
+    {
+      "id": "mac",
+      "phaseId": "apple",
+      "parentId": null,
+      "name": "Mac app",
+      "owner": "Lara",
+      "durationDays": 3,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "iphone"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "The iPad build runs on Apple-silicon Macs.",
+      "cost": ""
+    },
+    {
+      "id": "store",
+      "phaseId": "apple",
+      "parentId": null,
+      "name": "App Store review and launch",
+      "owner": "Lara + Nick",
+      "durationDays": 5,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "mac"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "",
+      "cost": ""
+    },
+    {
+      "id": "apps-live",
+      "phaseId": "apple",
+      "parentId": null,
+      "name": "Mac and iPhone apps live",
+      "owner": "Lara + Nick",
+      "durationDays": 0,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "store"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": true,
+      "notes": "",
+      "cost": ""
+    }
+  ],
+  "linkBends": {
+    "online": {
+      "backend": [
+        {
+          "x": 3.27,
+          "y": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "interactive-flowchart",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 tools/serve.py",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "lint": "npx --yes eslint@10 ."
+  }
+}

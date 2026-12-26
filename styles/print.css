@@ -1,0 +1,896 @@
+@property --print-row-height {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 13pt;
+}
+
+@property --print-scale-band {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 11pt;
+}
+
+@property --print-label-max {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 70mm;
+}
+
+@property --print-week-min {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 13pt;
+}
+
+@property --print-month-name-min {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 18pt;
+}
+
+@property --print-month-long-min {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 54pt;
+}
+
+@property --print-bar-inset {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 3pt;
+}
+
+@property --print-summary-thickness {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 2.4pt;
+}
+
+@property --print-summary-tick {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 2.6pt;
+}
+
+@property --print-group-thickness {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 2.4pt;
+}
+
+@property --print-milestone-radius {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 4pt;
+}
+
+@property --print-pin-size {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 3pt;
+}
+
+@property --print-link-gap {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 3pt;
+}
+
+@property --print-arrow-size {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 2.4pt;
+}
+
+@property --print-hatch-gap {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 2.2pt;
+}
+
+@property --print-mark-offset {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 2pt;
+}
+
+@property --print-scale-inset {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 2pt;
+}
+
+@property --print-label-share {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.27;
+}
+
+@property --print-row-stretch {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1.5;
+}
+
+:root {
+  --print-type-scale: 1;
+  --print-type-scale-large: 1.2;
+  --print-label-share: 0.27;
+  --print-row-stretch: 1.5;
+  --print-ink: var(--text-primary);
+  --print-ink-soft: var(--text-secondary);
+  --print-paper: var(--surface-raised);
+  --print-rule: var(--line);
+  --print-rule-strong: var(--line-strong);
+  --print-link-color: var(--dependency);
+  --print-today-color: var(--accent);
+  --print-zebra-mix: 5%;
+  --print-band-mix: 9%;
+  --print-scale-mix: 3%;
+  --print-bar-tint: 42%;
+  --print-outline-mix: 65%;
+  --print-group-label-mix: 70%;
+  --print-col-task-with-notes: 26%;
+  --print-cell-lines: 4;
+  --print-notes-lines: 10;
+  --print-oversize-lines: 3;
+  --print-dialog-inline: 76em;
+  --print-dialog-block: 90dvh;
+  --print-options-inline: 16em;
+  --print-preview-min-block: 16em;
+  --print-preview-scale: 1;
+  --print-preview-gap: var(--space-4);
+  --print-preview-gap-compact: var(--space-3);
+  --print-sheet-origin: 0 0;
+  --print-options-columns-compact: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+
+.print-document,
+.print-page {
+  --print-row-height: calc(13pt * var(--print-type-scale));
+  --print-scale-band: calc(11pt * var(--print-type-scale));
+  --print-label-max: calc(70mm * var(--print-type-scale));
+  --print-week-min: calc(13pt * var(--print-type-scale));
+  --print-month-name-min: calc(18pt * var(--print-type-scale));
+  --print-month-long-min: calc(54pt * var(--print-type-scale));
+  --print-bar-inset: calc(3pt * var(--print-type-scale));
+  --print-summary-thickness: calc(2.4pt * var(--print-type-scale));
+  --print-summary-tick: calc(2.6pt * var(--print-type-scale));
+  --print-group-thickness: calc(2.4pt * var(--print-type-scale));
+  --print-milestone-radius: calc(4pt * var(--print-type-scale));
+  --print-pin-size: calc(3pt * var(--print-type-scale));
+  --print-link-gap: calc(3pt * var(--print-type-scale));
+  --print-arrow-size: calc(2.4pt * var(--print-type-scale));
+  --print-hatch-gap: calc(2.2pt * var(--print-type-scale));
+  --print-mark-offset: calc(2pt * var(--print-type-scale));
+  --print-scale-inset: calc(2pt * var(--print-type-scale));
+  --print-text-xs: calc(6.5pt * var(--print-type-scale));
+  --print-text-s: calc(7.5pt * var(--print-type-scale));
+  --print-text-m: calc(8.5pt * var(--print-type-scale));
+  --print-text-l: calc(10pt * var(--print-type-scale));
+  --print-text-title: calc(17pt * var(--print-type-scale));
+  --print-margin: 10mm;
+  --print-page-safety: 0.6mm;
+  --print-section-gap: 3.5mm;
+  --print-item-gap: 2mm;
+  --print-fact-gap: 5mm;
+  --print-legend-gap: 4mm;
+  --print-indent: calc(8pt * var(--print-type-scale));
+  --print-number-width: 2.6em;
+  --print-label-pad: calc(3pt * var(--print-type-scale));
+  --print-swatch-size: calc(5pt * var(--print-type-scale));
+  --print-swatch-radius: calc(1pt * var(--print-type-scale));
+  --print-cell-pad-block: calc(2.2pt * var(--print-type-scale));
+  --print-cell-pad-inline: calc(3pt * var(--print-type-scale));
+  --print-heavy-rule: calc(1.6pt * var(--print-type-scale));
+  --print-stroke-hair: calc(0.35pt * var(--print-type-scale));
+  --print-stroke-thin: calc(0.6pt * var(--print-type-scale));
+  --print-stroke-heavy: calc(1.3pt * var(--print-type-scale));
+  --print-stroke-link: calc(0.5pt * var(--print-type-scale));
+  --print-today-dash: 2pt 1.5pt;
+  --print-col-number: 2.6em;
+  --print-col-group: 8.5em;
+  --print-col-owner: 7.5em;
+  --print-col-date: 5.6em;
+  --print-col-days: 3.4em;
+  --print-col-depends: 6.6em;
+  --print-col-status: 5.8em;
+}
+
+.print-document[data-paper='a3'],
+.print-page[data-paper='a3'] {
+  --print-type-scale: var(--print-type-scale-large);
+}
+
+.print-document {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.print-page {
+  color-scheme: light;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--print-section-gap);
+  inline-size: var(--print-page-width);
+  block-size: calc(var(--print-page-height) - var(--print-page-safety));
+  padding: var(--print-margin);
+  overflow: hidden;
+  background: var(--print-paper);
+  color: var(--print-ink);
+  font-family: var(--font-ui);
+  font-size: var(--print-text-m);
+  font-variant-numeric: var(--font-numeric-variant);
+  line-height: var(--leading-tight);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.print-page-body {
+  flex: 1;
+  min-block-size: 0;
+}
+
+.print-masthead {
+  display: grid;
+  gap: var(--print-item-gap);
+}
+
+.print-title {
+  margin: 0;
+  font-size: var(--print-text-title);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.print-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--print-item-gap) var(--print-fact-gap);
+  margin: 0;
+  font-size: var(--print-text-s);
+
+  & dt {
+    display: inline;
+    margin-inline-end: var(--print-label-pad);
+    color: var(--print-ink-soft);
+  }
+
+  & dd {
+    display: inline;
+    margin: 0;
+  }
+}
+
+.print-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--print-item-gap) var(--print-legend-gap);
+  margin: 0;
+  padding: 0;
+  color: var(--print-ink-soft);
+  font-size: var(--print-text-xs);
+  list-style: none;
+}
+
+.print-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--print-label-pad);
+}
+
+.print-legend-label {
+  color: var(--print-ink);
+}
+
+.print-legend-sample {
+  display: block;
+  overflow: visible;
+}
+
+.print-running,
+.print-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--print-fact-gap);
+  color: var(--print-ink-soft);
+  font-size: var(--print-text-xs);
+}
+
+.print-running {
+  padding-block-end: var(--print-label-pad);
+  border-block-end: var(--print-stroke-thin) solid var(--print-rule-strong);
+}
+
+.print-running-title {
+  color: var(--print-ink);
+  font-weight: var(--weight-semibold);
+}
+
+.print-footer {
+  padding-block-start: var(--print-label-pad);
+  border-block-start: var(--print-stroke-thin) solid var(--print-rule-strong);
+}
+
+.print-timeline {
+  display: grid;
+  grid-template-columns: var(--print-label-width) max-content;
+  border-block-end: var(--print-stroke-thin) solid var(--print-rule-strong);
+}
+
+.print-labels {
+  border-inline-end: var(--print-stroke-thin) solid var(--print-rule-strong);
+  font-size: var(--print-text-s);
+}
+
+.print-label-head,
+.print-label-row {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: var(--print-number-width) minmax(0, 1fr);
+  align-items: center;
+  padding-inline-end: var(--print-label-pad);
+}
+
+.print-label-head {
+  align-items: end;
+  block-size: calc(var(--print-scale-band) * 2);
+  padding-block-end: var(--print-label-pad);
+  border-block-end: var(--print-stroke-thin) solid var(--print-rule-strong);
+  background: color-mix(in oklch, var(--print-ink) var(--print-scale-mix), var(--print-paper));
+  color: var(--print-ink-soft);
+  font-size: var(--print-text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.print-label-row {
+  block-size: var(--print-row-height);
+  border-block-end: var(--print-stroke-hair) solid var(--print-rule);
+}
+
+.print-label-number {
+  padding-inline: var(--print-label-pad);
+  color: var(--print-ink-soft);
+  font-size: var(--print-text-xs);
+  text-align: end;
+}
+
+.print-label-name {
+  overflow: hidden;
+  padding-inline-start: calc(var(--depth) * var(--print-indent));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.print-label-head .print-label-name {
+  padding-inline-start: 0;
+}
+
+.print-label-row.is-summary .print-label-name {
+  font-weight: var(--weight-semibold);
+}
+
+.print-label-row.is-milestone .print-label-name {
+  font-style: italic;
+}
+
+.print-label-group {
+  --depth: 0;
+
+  grid-template-columns: var(--print-number-width) minmax(0, 1fr);
+  background: color-mix(in oklch, var(--group-color) var(--print-band-mix), var(--print-paper));
+  font-weight: var(--weight-semibold);
+
+  & .print-label-name {
+    color: color-mix(in oklch, var(--group-color) var(--print-group-label-mix), var(--print-ink));
+  }
+}
+
+.print-label-swatch {
+  justify-self: end;
+  inline-size: var(--print-swatch-size);
+  block-size: var(--print-swatch-size);
+  margin-inline-end: var(--print-label-pad);
+  border-radius: var(--print-swatch-radius);
+  background: var(--group-color);
+}
+
+.print-chart {
+  display: block;
+  overflow: hidden;
+}
+
+.print-scale-fill {
+  fill: color-mix(in oklch, var(--print-ink) var(--print-scale-mix), var(--print-paper));
+}
+
+.print-grid-minor {
+  stroke: var(--print-rule);
+  stroke-width: var(--print-stroke-hair);
+}
+
+.print-grid-major {
+  stroke: var(--print-rule-strong);
+  stroke-width: var(--print-stroke-thin);
+}
+
+.print-scale-rule {
+  stroke: var(--print-rule);
+  stroke-width: var(--print-stroke-hair);
+}
+
+.print-scale-edge {
+  stroke: var(--print-rule-strong);
+  stroke-width: var(--print-stroke-thin);
+}
+
+.print-scale-major,
+.print-scale-minor,
+.print-mark-label {
+  dominant-baseline: central;
+}
+
+.print-scale-major {
+  fill: var(--print-ink);
+  font-size: var(--print-text-s);
+  font-weight: var(--weight-semibold);
+}
+
+.print-scale-minor {
+  fill: var(--print-ink-soft);
+  font-size: var(--print-text-xs);
+}
+
+.print-row-rule {
+  stroke: var(--print-rule);
+  stroke-width: var(--print-stroke-hair);
+}
+
+.print-group-band {
+  fill: color-mix(in oklch, var(--group-color) var(--print-band-mix), var(--print-paper));
+}
+
+.print-group-span {
+  fill: var(--group-color);
+}
+
+.print-bar-fill {
+  fill: color-mix(in oklch, var(--group-color) var(--print-bar-tint), var(--print-paper));
+}
+
+.print-bar-progress {
+  fill: var(--group-color);
+}
+
+.print-bar-hatch {
+  fill: none;
+  stroke: var(--print-ink);
+  stroke-width: var(--print-stroke-hair);
+}
+
+.print-bar-outline {
+  fill: none;
+  stroke: color-mix(in oklch, var(--group-color) var(--print-outline-mix), var(--print-ink));
+  stroke-width: var(--print-stroke-thin);
+}
+
+.print-bar.is-critical .print-bar-outline {
+  stroke: var(--print-ink);
+  stroke-width: var(--print-stroke-heavy);
+}
+
+.print-milestone {
+  fill: var(--group-color);
+  stroke: var(--print-ink);
+  stroke-width: var(--print-stroke-thin);
+  stroke-linejoin: round;
+
+  &.is-critical {
+    stroke-width: var(--print-stroke-heavy);
+  }
+}
+
+.print-mark-label {
+  fill: var(--print-ink-soft);
+  font-size: var(--print-text-xs);
+}
+
+.print-summary,
+.print-pin {
+  fill: var(--print-ink);
+}
+
+.print-link {
+  fill: none;
+  stroke: var(--print-link-color);
+  stroke-width: var(--print-stroke-link);
+  stroke-linejoin: round;
+}
+
+.print-link-head {
+  fill: var(--print-link-color);
+}
+
+.print-today {
+  stroke: var(--print-today-color);
+  stroke-width: var(--print-stroke-thin);
+  stroke-dasharray: var(--print-today-dash);
+}
+
+.print-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--print-text-s);
+
+  & tr {
+    break-inside: avoid;
+  }
+}
+
+.print-col-number {
+  inline-size: var(--print-col-number);
+}
+
+.print-col-group {
+  inline-size: var(--print-col-group);
+}
+
+.print-col-owner {
+  inline-size: var(--print-col-owner);
+}
+
+.print-col-start,
+.print-col-finish {
+  inline-size: var(--print-col-date);
+}
+
+.print-col-days {
+  inline-size: var(--print-col-days);
+}
+
+.print-col-depends {
+  inline-size: var(--print-col-depends);
+}
+
+.print-col-status {
+  inline-size: var(--print-col-status);
+}
+
+.print-table.has-notes .print-col-task {
+  inline-size: var(--print-col-task-with-notes);
+}
+
+.print-cell {
+  padding: var(--print-cell-pad-block) var(--print-cell-pad-inline);
+  border-block-end: var(--print-stroke-hair) solid var(--print-rule);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.print-table th {
+  border-block-end: var(--print-stroke-thin) solid var(--print-rule-strong);
+  background: color-mix(in oklch, var(--print-ink) var(--print-scale-mix), var(--print-paper));
+  color: var(--print-ink-soft);
+  font-size: var(--print-text-xs);
+  font-weight: var(--weight-semibold);
+  vertical-align: bottom;
+}
+
+.print-cell-number,
+.print-cell-days {
+  text-align: end;
+}
+
+.print-cell-days {
+  padding-inline-end: calc(var(--print-cell-pad-inline) * 2);
+}
+
+.print-cell-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--print-cell-lines);
+  overflow: hidden;
+}
+
+.print-cell-notes .print-cell-text {
+  -webkit-line-clamp: var(--print-notes-lines);
+}
+
+.print-table .print-table-row.is-oversize {
+  break-inside: auto;
+
+  & .print-cell-text {
+    -webkit-line-clamp: var(--print-oversize-lines);
+  }
+}
+
+td.print-cell-number {
+  color: var(--print-ink-soft);
+}
+
+td.print-cell-task {
+  padding-inline-start: calc(var(--print-cell-pad-inline) + var(--depth) * var(--print-indent));
+}
+
+.print-table-row.is-alternate {
+  background: color-mix(in oklch, var(--print-ink) var(--print-zebra-mix), var(--print-paper));
+}
+
+.print-table-row.is-summary .print-cell-task {
+  font-weight: var(--weight-semibold);
+}
+
+.print-table-group .print-cell {
+  border-inline-start: var(--print-heavy-rule) solid var(--group-color);
+  background: color-mix(in oklch, var(--group-color) var(--print-band-mix), var(--print-paper));
+  color: color-mix(in oklch, var(--group-color) var(--print-group-label-mix), var(--print-ink));
+  font-weight: var(--weight-semibold);
+}
+
+.print-dialog {
+  --dialog-inline-size: var(--print-dialog-inline);
+
+  block-size: min(var(--print-dialog-block), var(--dialog-room-block));
+  overflow: hidden;
+}
+
+.print-dialog-body {
+  container: print-dialog / inline-size;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  block-size: 100%;
+  padding: var(--space-4) var(--space-5);
+}
+
+.print-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-inline-end: calc(var(--space-2) * -1);
+}
+
+.print-dialog-layout {
+  display: grid;
+  grid-template-columns: var(--print-options-inline) minmax(0, 1fr);
+  gap: var(--space-4);
+  min-block-size: 0;
+}
+
+.print-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-block-size: 0;
+  overflow: auto;
+}
+
+.print-option {
+  display: grid;
+  gap: var(--space-1);
+
+  & .segmented {
+    display: flex;
+  }
+
+  & .segmented-option {
+    flex: 1;
+    font-size: var(--text-s);
+  }
+}
+
+.print-option-label {
+  color: var(--text-secondary);
+  font-size: var(--text-s);
+}
+
+.print-checks {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.print-check {
+  color: var(--text-primary);
+
+  &:has(input:disabled) {
+    opacity: var(--control-disabled-opacity);
+  }
+}
+
+.print-summary,
+.print-hint {
+  margin: 0;
+  font-size: var(--text-s);
+  line-height: var(--leading-normal);
+}
+
+.print-summary {
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+
+  &.is-error {
+    color: var(--danger);
+  }
+}
+
+.print-hint {
+  color: var(--text-secondary);
+}
+
+.print-preview {
+  min-block-size: var(--print-preview-min-block);
+  overflow: auto;
+  padding: var(--print-preview-gap);
+  border-radius: var(--radius-m);
+  background: var(--surface-sunken);
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+}
+
+.print-preview-pages {
+  display: grid;
+  justify-items: center;
+  gap: var(--print-preview-gap);
+}
+
+.print-preview-sheet {
+  inline-size: calc(var(--print-sheet-width) * var(--print-preview-scale));
+  block-size: calc(var(--print-sheet-height) * var(--print-preview-scale));
+  overflow: clip;
+  box-shadow: var(--shadow-popover);
+
+  & > .print-page {
+    transform: scale(var(--print-preview-scale));
+    transform-origin: var(--print-sheet-origin);
+  }
+}
+
+.print-dialog-actions {
+  margin-block-start: 0;
+}
+
+@container print-dialog (width < 44em) {
+  .print-dialog-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max-content max-content;
+    align-content: start;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .print-options {
+    display: grid;
+    grid-template-columns: var(--print-options-columns-compact);
+    align-items: start;
+    gap: var(--space-3) var(--space-4);
+    overflow: visible;
+  }
+
+  .print-summary,
+  .print-hint {
+    grid-column: 1 / -1;
+  }
+
+  .print-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .print-preview {
+    min-block-size: 0;
+    overflow: visible;
+    padding: var(--print-preview-gap-compact);
+  }
+
+  .print-preview-pages {
+    gap: var(--print-preview-gap-compact);
+  }
+}
+
+@media (height < 30em) {
+  .print-dialog {
+    block-size: var(--dialog-short-block);
+  }
+
+  .print-dialog-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-2) var(--space-4) var(--space-3);
+  }
+
+  .print-dialog-header {
+    margin-inline-end: 0;
+  }
+
+  .print-dialog-close {
+    display: none;
+  }
+
+  .print-dialog-layout {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .print-dialog-actions {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .print-options {
+    gap: var(--space-2);
+  }
+
+  .print-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+  }
+}
+
+@container app (width < 40em) {
+  .print-dialog {
+    block-size: var(--dialog-sheet-block);
+  }
+
+  .print-dialog-body {
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    padding-block-end: max(var(--space-3), calc(var(--dialog-safe-bottom) + var(--space-2)));
+  }
+
+  .print-dialog-actions > .button {
+    flex: 1;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light !important;
+  }
+
+  html,
+  body {
+    display: block;
+    block-size: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: var(--print-paper);
+  }
+
+  body::after,
+  body > :not(.print-document) {
+    display: none !important;
+  }
+
+  .print-document {
+    position: static;
+    block-size: auto;
+    overflow: visible;
+    visibility: visible;
+  }
+
+  .print-page {
+    break-after: page;
+  }
+
+  .print-page:last-child {
+    break-after: auto;
+  }
+}

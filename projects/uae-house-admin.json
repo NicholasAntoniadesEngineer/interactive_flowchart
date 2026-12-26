@@ -1,0 +1,484 @@
+{
+  "format": "waterfall-chart",
+  "version": 6,
+  "id": "uae-house-admin",
+  "title": "UAE house admin",
+  "projectStart": "2026-11-14",
+  "skipWeekends": false,
+  "phases": [
+    {
+      "id": "arrive",
+      "name": "Arrive",
+      "color": "#3a6ff7",
+      "gapRows": 0
+    },
+    {
+      "id": "nick-id",
+      "name": "Nicholas’s Emirates ID",
+      "color": "#0f9d8a",
+      "gapRows": 0
+    },
+    {
+      "id": "lara-id",
+      "name": "Lara’s Emirates ID",
+      "color": "#7c3aed",
+      "gapRows": 0
+    },
+    {
+      "id": "bank",
+      "name": "Bank account",
+      "color": "#c2410c",
+      "gapRows": 0
+    },
+    {
+      "id": "phase-d3d8600d",
+      "name": "Katim Requests",
+      "color": "#be185d",
+      "gapRows": 0
+    },
+    {
+      "id": "home",
+      "name": "Find a home",
+      "color": "#be185d",
+      "gapRows": 0
+    }
+  ],
+  "tasks": [
+    {
+      "id": "landed",
+      "phaseId": "arrive",
+      "parentId": null,
+      "name": "Landed in the UAE",
+      "owner": "Nick + Lara",
+      "durationDays": 0,
+      "startNoEarlierThan": "2026-11-14",
+      "dependsOn": [],
+      "status": "done",
+      "progressPercent": 100,
+      "milestone": true,
+      "notes": "",
+      "cost": ""
+    },
+    {
+      "id": "medical",
+      "phaseId": "nick-id",
+      "parentId": null,
+      "name": "Medical fitness test",
+      "owner": "Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": "2026-11-15",
+      "dependsOn": [
+        "landed"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Employer books it once the entry permit is issued.",
+      "cost": "Employer"
+    },
+    {
+      "id": "biometrics",
+      "phaseId": "nick-id",
+      "parentId": null,
+      "name": "Emirates ID biometrics",
+      "owner": "Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": "2026-11-24",
+      "dependsOn": [
+        "medical"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Fingerprints and photo at an ICP / Amer centre.",
+      "cost": "Employer"
+    },
+    {
+      "id": "nick-visa",
+      "phaseId": "nick-id",
+      "parentId": null,
+      "name": "Residence visa issued",
+      "owner": "Nick",
+      "durationDays": 2,
+      "startNoEarlierThan": "2026-11-26",
+      "dependsOn": [
+        "biometrics"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "E-visa from the employer. The Emirates ID number works before the card arrives.",
+      "cost": "Employer"
+    },
+    {
+      "id": "nick-eid",
+      "phaseId": "nick-id",
+      "parentId": null,
+      "name": "Emirates ID card received",
+      "owner": "Nick",
+      "durationDays": 5,
+      "startNoEarlierThan": "2026-11-30",
+      "dependsOn": [
+        "nick-visa"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Delivered by courier.",
+      "cost": ""
+    },
+    {
+      "id": "nick-licence",
+      "phaseId": "nick-id",
+      "parentId": null,
+      "name": "Convert driving licence",
+      "owner": "Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": "2026-12-04",
+      "dependsOn": [
+        "nick-eid"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "RTA centre: eye test, Emirates ID, original licence. Direct swap for eligible countries (e.g. UK, EU, US, Australia).",
+      "cost": "≈ AED 1,000"
+    },
+    {
+      "id": "bank-account",
+      "phaseId": "bank",
+      "parentId": null,
+      "name": "Open bank account",
+      "owner": "Nick",
+      "durationDays": 3,
+      "startNoEarlierThan": "2026-11-18",
+      "dependsOn": [
+        "landed"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Passport, residence visa, Emirates ID (or the application), salary letter. Ask for a cheque book: rent is usually paid by cheque.",
+      "cost": "Free"
+    },
+    {
+      "id": "task-6eb4b792",
+      "phaseId": "home",
+      "parentId": null,
+      "name": "Move household items",
+      "owner": "",
+      "durationDays": 5,
+      "startNoEarlierThan": "2026-11-18",
+      "dependsOn": [
+        "landed"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "",
+      "cost": ""
+    },
+    {
+      "id": "search",
+      "phaseId": "home",
+      "parentId": null,
+      "name": "Search and view homes",
+      "owner": "Nick + Lara",
+      "durationDays": 2,
+      "startNoEarlierThan": "2026-11-24",
+      "dependsOn": [
+        "task-6eb4b792"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Start now. Use RERA-registered agents and check the listing permit.",
+      "cost": ""
+    },
+    {
+      "id": "lease",
+      "phaseId": "home",
+      "parentId": null,
+      "name": "Sign tenancy and pay",
+      "owner": "Nick",
+      "durationDays": 2,
+      "startNoEarlierThan": "2026-11-28",
+      "dependsOn": [
+        "search",
+        "bank-account"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Typically 5% deposit, 5% agency fee and rent in 1–4 cheques.",
+      "cost": "≈ 10% of a year’s rent up front, plus rent"
+    },
+    {
+      "id": "ejari",
+      "phaseId": "home",
+      "parentId": null,
+      "name": "Register Ejari",
+      "owner": "Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": "2026-12-01",
+      "dependsOn": [
+        "lease"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Landlord or agent usually registers it. Needed for DEWA and Lara’s visa.",
+      "cost": "≈ AED 220"
+    },
+    {
+      "id": "utilities",
+      "phaseId": "home",
+      "parentId": null,
+      "name": "Connect DEWA",
+      "owner": "Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": "2026-12-04",
+      "dependsOn": [
+        "ejari"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "DEWA refundable deposit: AED 2,000 flat, AED 4,000 villa.",
+      "cost": "≈ AED 2,000–4,000 deposit"
+    },
+    {
+      "id": "task-54a0b77a",
+      "phaseId": "home",
+      "parentId": null,
+      "name": "Connect cooling",
+      "owner": "Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": "2026-12-04",
+      "dependsOn": [
+        "ejari"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "DEWA refundable deposit: AED 2,000 flat, AED 4,000 villa.",
+      "cost": "≈ AED 2,000–4,000 deposit"
+    },
+    {
+      "id": "task-d1e1e468",
+      "phaseId": "home",
+      "parentId": null,
+      "name": "Connect internet",
+      "owner": "Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": "2026-12-04",
+      "dependsOn": [
+        "ejari"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "DEWA refundable deposit: AED 2,000 flat, AED 4,000 villa.",
+      "cost": "≈ AED 2,000–4,000 deposit"
+    },
+    {
+      "id": "moved-in",
+      "phaseId": "home",
+      "parentId": null,
+      "name": "Moved in",
+      "owner": "Nick + Lara",
+      "durationDays": 0,
+      "startNoEarlierThan": "2026-12-11",
+      "dependsOn": [
+        "utilities",
+        "task-54a0b77a",
+        "task-d1e1e468"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": true,
+      "notes": "",
+      "cost": ""
+    },
+    {
+      "id": "lara-apply",
+      "phaseId": "lara-id",
+      "parentId": null,
+      "name": "Apply for Lara’s family visa",
+      "owner": "Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": "2026-12-03",
+      "dependsOn": [
+        "nick-visa",
+        "ejari"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Nick sponsors. Needs salary of at least AED 4,000 (or 3,000 plus housing), Ejari, attested marriage certificate.",
+      "cost": "≈ AED 1,000–2,000"
+    },
+    {
+      "id": "lara-medical",
+      "phaseId": "lara-id",
+      "parentId": null,
+      "name": "Medical test",
+      "owner": "Lara",
+      "durationDays": 2,
+      "startNoEarlierThan": "2026-12-05",
+      "dependsOn": [
+        "lara-apply"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "",
+      "cost": ""
+    },
+    {
+      "id": "task-bb77b10a",
+      "phaseId": "lara-id",
+      "parentId": null,
+      "name": "Biometrics",
+      "owner": "",
+      "durationDays": 1,
+      "startNoEarlierThan": "2026-12-08",
+      "dependsOn": [
+        "lara-medical"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "",
+      "cost": ""
+    },
+    {
+      "id": "lara-eid",
+      "phaseId": "lara-id",
+      "parentId": null,
+      "name": "Lara’s residence visa and Emirates ID",
+      "owner": "Lara",
+      "durationDays": 4,
+      "startNoEarlierThan": "2026-12-10",
+      "dependsOn": [
+        "task-bb77b10a"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "",
+      "cost": ""
+    },
+    {
+      "id": "lara-licence",
+      "phaseId": "lara-id",
+      "parentId": null,
+      "name": "Convert driving licence",
+      "owner": "Lara",
+      "durationDays": 1,
+      "startNoEarlierThan": "2026-12-16",
+      "dependsOn": [
+        "lara-eid"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Same as Nick’s, once her Emirates ID is issued.",
+      "cost": "≈ AED 1,000"
+    },
+    {
+      "id": "task-2ea5ee3f",
+      "phaseId": "phase-d3d8600d",
+      "parentId": null,
+      "name": "Relocation allowance",
+      "owner": "",
+      "durationDays": 1,
+      "startNoEarlierThan": "2026-11-28",
+      "dependsOn": [
+        "bank-account"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "",
+      "cost": ""
+    },
+    {
+      "id": "task-992697be",
+      "phaseId": "phase-d3d8600d",
+      "parentId": null,
+      "name": "Salary advance for rental",
+      "owner": "",
+      "durationDays": 1,
+      "startNoEarlierThan": "2026-11-28",
+      "dependsOn": [
+        "bank-account"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "",
+      "cost": ""
+    }
+  ],
+  "linkBends": {
+    "lara-licence": {
+      "lara-eid": [
+        {
+          "x": 0.92,
+          "y": 1
+        }
+      ]
+    },
+    "lease": {
+      "bank-account": [
+        {
+          "x": 5.3,
+          "y": 1
+        }
+      ],
+      "search": [
+        {
+          "x": 0.85,
+          "y": 1
+        }
+      ]
+    },
+    "moved-in": {
+      "task-54a0b77a": [
+        {
+          "x": 5.27,
+          "y": 1
+        }
+      ],
+      "task-d1e1e468": [
+        {
+          "x": 5.27,
+          "y": 1
+        }
+      ],
+      "utilities": [
+        {
+          "x": 5.27,
+          "y": 1
+        }
+      ]
+    },
+    "task-2ea5ee3f": {
+      "bank-account": [
+        {
+          "x": 5.33,
+          "y": 1
+        }
+      ]
+    },
+    "task-992697be": {
+      "bank-account": [
+        {
+          "x": 5.33,
+          "y": 1
+        }
+      ]
+    }
+  }
+}

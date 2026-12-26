@@ -1,0 +1,354 @@
+{
+  "format": "waterfall-chart",
+  "version": 6,
+  "id": "lara-grok-scout",
+  "title": "Lara — Grok Bot scout",
+  "projectStart": "2026-11-16",
+  "skipWeekends": false,
+  "phases": [
+    {
+      "id": "plan",
+      "name": "Plan",
+      "color": "#3a6ff7",
+      "gapRows": 0
+    },
+    {
+      "id": "setup",
+      "name": "Set up Grok Bot",
+      "color": "#0f9d8a",
+      "gapRows": 0
+    },
+    {
+      "id": "query",
+      "name": "Define the query",
+      "color": "#c2410c",
+      "gapRows": 0
+    },
+    {
+      "id": "alerts",
+      "name": "Regular alerts",
+      "color": "#be185d",
+      "gapRows": 0
+    },
+    {
+      "id": "review",
+      "name": "Review and tune",
+      "color": "#b45309",
+      "gapRows": 0
+    }
+  ],
+  "tasks": [
+    {
+      "id": "scope",
+      "phaseId": "plan",
+      "parentId": null,
+      "name": "Agree timeline and project plan",
+      "owner": "Lara + Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": null,
+      "dependsOn": [],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Walk through this chart with Lara and agree scope and order.",
+      "cost": ""
+    },
+    {
+      "id": "targets",
+      "phaseId": "plan",
+      "parentId": null,
+      "name": "Define who Lara is looking for",
+      "owner": "Lara",
+      "durationDays": 2,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "scope"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Boutique hotels and small product makers. Which areas, what size and style, and what Lara offers them.",
+      "cost": ""
+    },
+    {
+      "id": "good-find",
+      "phaseId": "plan",
+      "parentId": null,
+      "name": "Describe a good find",
+      "owner": "Lara + Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "targets"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Small, independent, low profile: no Google Maps listing or few reviews, no website or only social pages. List 5–10 places Lara already knows as test examples.",
+      "cost": ""
+    },
+    {
+      "id": "subscribe",
+      "phaseId": "setup",
+      "parentId": null,
+      "name": "Subscribe to X Premium",
+      "owner": "Lara",
+      "durationDays": 1,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "scope"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Grok Bot needs Premium or higher; Free and Plus do not include it. A one-time 7-day trial credit is offered. Usage is a weekly allowance, and every routine run uses some.",
+      "cost": "$30/mo"
+    },
+    {
+      "id": "install",
+      "phaseId": "setup",
+      "parentId": null,
+      "name": "Install Grok Bot on Mac and iPhone",
+      "owner": "Lara",
+      "durationDays": 1,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "subscribe"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "From x.ai/bot. Set up and edit routines on the Mac; the iPhone app reads results and can pause routines.",
+      "cost": ""
+    },
+    {
+      "id": "create-bot",
+      "phaseId": "setup",
+      "parentId": null,
+      "name": "Create Lara’s scout Bot",
+      "owner": "Lara + Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "install"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Name it and set the time zone in Settings → General → Agent. Turn on the Bot’s Notifications switch and allow Grok Bot notifications on the iPhone.",
+      "cost": ""
+    },
+    {
+      "id": "sources",
+      "phaseId": "query",
+      "parentId": null,
+      "name": "List where hidden places show up",
+      "owner": "Nick",
+      "durationDays": 2,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "good-find"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "The Bot searches X posts without an X account and browses the web: local blogs and press, Reddit and travel forums, market and pop-up listings, public Instagram and TikTok pages. Keep sources few: long browsing uses up the weekly allowance.",
+      "cost": ""
+    },
+    {
+      "id": "hotel-query",
+      "phaseId": "query",
+      "parentId": null,
+      "name": "Write the hotel query",
+      "owner": "Lara + Nick",
+      "durationDays": 2,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "sources",
+        "create-bot"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Area, style, size, signs of a low profile. Ask for name, place, why it fits, source link and contact.",
+      "cost": ""
+    },
+    {
+      "id": "product-query",
+      "phaseId": "query",
+      "parentId": null,
+      "name": "Write the product query",
+      "owner": "Lara + Nick",
+      "durationDays": 2,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "sources",
+        "create-bot"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Makers and small shops: which products, which areas. Same answer format as the hotel query.",
+      "cost": ""
+    },
+    {
+      "id": "test-queries",
+      "phaseId": "query",
+      "parentId": null,
+      "name": "Test and refine the queries",
+      "owner": "Lara + Nick",
+      "durationDays": 3,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "hotel-query",
+        "product-query"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Run each once in the Bot chat. It should find the known examples and leave out chains and well-known names.",
+      "cost": ""
+    },
+    {
+      "id": "skills",
+      "phaseId": "query",
+      "parentId": null,
+      "name": "Save the queries as skills",
+      "owner": "Lara + Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "test-queries"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Once a run works, save it as a skill. Run it any time with / in the chat.",
+      "cost": ""
+    },
+    {
+      "id": "finds-sheet",
+      "phaseId": "alerts",
+      "parentId": null,
+      "name": "Set up the finds sheet",
+      "owner": "Lara",
+      "durationDays": 1,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "good-find",
+        "create-bot"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Google Sheet: name, type, area, source, date found, contacted, reply. Connect Google Sheets to the Bot so it adds new finds and skips ones already listed. Add places Lara walks past too.",
+      "cost": ""
+    },
+    {
+      "id": "hotel-routine",
+      "phaseId": "alerts",
+      "parentId": null,
+      "name": "Schedule the hotel routine",
+      "owner": "Lara + Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "skills",
+        "finds-sheet"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "On the Mac, ask the Bot in plain words: weekly, Lara’s time zone, run the hotel skill, add new finds to the sheet, post a short summary.",
+      "cost": ""
+    },
+    {
+      "id": "product-routine",
+      "phaseId": "alerts",
+      "parentId": null,
+      "name": "Schedule the product routine",
+      "owner": "Lara + Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "skills",
+        "finds-sheet"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Same as the hotel routine, on a different day.",
+      "cost": ""
+    },
+    {
+      "id": "test-alerts",
+      "phaseId": "alerts",
+      "parentId": null,
+      "name": "Test run and check the phone alert",
+      "owner": "Lara + Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "hotel-routine",
+        "product-routine"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Test runs do real work. Check new finds reach the sheet and the iPhone shows the notification; some users report notifications not arriving.",
+      "cost": ""
+    },
+    {
+      "id": "alerts-live",
+      "phaseId": "alerts",
+      "parentId": null,
+      "name": "Alerts running",
+      "owner": "Lara + Nick",
+      "durationDays": 0,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "test-alerts"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": true,
+      "notes": "",
+      "cost": ""
+    },
+    {
+      "id": "collect",
+      "phaseId": "review",
+      "parentId": null,
+      "name": "Collect two weeks of finds",
+      "owner": "Lara",
+      "durationDays": 10,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "alerts-live"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Check the sheet each week. A routine can pause after a long time without a reply, so answer the Bot when it asks.",
+      "cost": ""
+    },
+    {
+      "id": "tune",
+      "phaseId": "review",
+      "parentId": null,
+      "name": "Review results and tune the queries",
+      "owner": "Lara + Nick",
+      "durationDays": 1,
+      "startNoEarlierThan": null,
+      "dependsOn": [
+        "collect"
+      ],
+      "status": "not-started",
+      "progressPercent": 0,
+      "milestone": false,
+      "notes": "Drop sources that bring noise, add words that found good places, check weekly usage and change how often each routine runs.",
+      "cost": ""
+    }
+  ],
+  "linkBends": {}
+}

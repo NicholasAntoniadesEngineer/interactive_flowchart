@@ -1,0 +1,345 @@
+:root {
+  --layout-full: 100%;
+  --layout-viewport-block: 100dvh;
+  --layout-table-full: 31em;
+  --layout-table-medium: 23em;
+  --layout-table-tablet: 21em;
+  --layout-table-short: 14em;
+  --layout-table-share: 70%;
+  --layout-dock-block: min(22em, 42dvh);
+  --layout-dock-section: 16em;
+  --layout-dock-label: 5.5em;
+  --layout-tablet-dock: 45dvh;
+  --layout-short-dock-share: 45%;
+  --layout-short-dock: min(var(--inspector-width), var(--layout-short-dock-share));
+  --layout-sheet-clearance: var(--space-2);
+  --phone-bar-block: 48px;
+  --layout-workspace-row: 3;
+  --layout-phone-bar-row: 4;
+  --layout-layer-canvas: 0;
+  --layout-layer-sticky: 2;
+  --layout-layer-corner: 3;
+  --layout-layer-sheet: 5;
+  --layout-layer-drop: 50;
+  --layout-drop-border: 2px;
+  --layout-drop-tint: 8%;
+  --layout-drop-scrim: 70%;
+  --layout-arm-delay: 350ms;
+  --sheet-block-size: 0px;
+}
+
+@keyframes layout-editor-arm {
+  from {
+    pointer-events: none;
+  }
+
+  to {
+    pointer-events: auto;
+  }
+}
+
+html {
+  block-size: var(--layout-viewport-block);
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  block-size: var(--layout-full);
+  overflow: hidden;
+  container: app / inline-size;
+}
+
+.workspace {
+  --board-table-width: var(--layout-table-full);
+  --shell-class: wide;
+
+  position: relative;
+  display: grid;
+  grid-row: var(--layout-workspace-row);
+  grid-template-columns: minmax(0, 1fr) var(--inspector-width);
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+.board {
+  --board-reveal: none;
+  --board-panes: both;
+
+  display: grid;
+  grid-template-areas:
+    'corner scale'
+    'rows canvas';
+  grid-template-columns: min(var(--table-width-custom, var(--board-table-width)), var(--layout-table-share)) auto;
+  grid-template-rows: var(--header-height) auto;
+  align-content: start;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface-raised);
+}
+
+.board-corner,
+.board-scale,
+.board-rows {
+  position: sticky;
+  background: var(--surface-raised);
+}
+
+.board-corner {
+  grid-area: corner;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: var(--layout-layer-corner);
+  border-block-end: var(--line-width) solid var(--line);
+  border-inline-end: var(--line-width) solid var(--line);
+}
+
+.board-scale {
+  grid-area: scale;
+  inset-block-start: 0;
+  z-index: var(--layout-layer-sticky);
+  border-block-end: var(--line-width) solid var(--line);
+}
+
+.board-rows {
+  grid-area: rows;
+  inset-inline-start: 0;
+  z-index: var(--layout-layer-sticky);
+  border-inline-end: var(--line-width) solid var(--line);
+}
+
+.board-canvas {
+  grid-area: canvas;
+  position: relative;
+  z-index: var(--layout-layer-canvas);
+  min-inline-size: 0;
+}
+
+.inspector {
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-inline-start: var(--line-width) solid var(--line);
+  background: var(--surface-raised);
+}
+
+@container app (width < 85em) {
+  .workspace {
+    --board-table-width: var(--layout-table-medium);
+  }
+}
+
+@container app (width < 56em) {
+  .workspace {
+    --board-table-width: var(--layout-table-tablet);
+  }
+}
+
+@container app (width >= 72em) {
+  :root[data-panel-position='bottom'] {
+    .workspace {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) var(--layout-dock-block);
+    }
+
+    .inspector {
+      border-inline-start: none;
+      border-block-start: var(--line-width) solid var(--line);
+    }
+
+    .inspector-body {
+      grid-template-columns: repeat(auto-fit, minmax(var(--layout-dock-section), 1fr));
+      --field-label-column: var(--layout-dock-label);
+      align-items: start;
+    }
+  }
+}
+
+@container app (width < 72em) {
+  .workspace {
+    --shell-class: tablet;
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: 'board';
+  }
+
+  .board {
+    --board-reveal: selection;
+
+    grid-area: board;
+    scroll-padding-block: var(--header-height) 0;
+  }
+
+  .inspector {
+    grid-area: editor;
+    animation: layout-editor-arm var(--layout-arm-delay) step-end;
+  }
+
+  :root[data-editor-open='false'] .inspector {
+    display: none;
+  }
+
+  @media (height >= 30em) {
+    :root[data-editor-open='true'] .workspace {
+      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'board'
+        'editor';
+    }
+
+    .inspector {
+      max-block-size: var(--layout-tablet-dock);
+      border-inline-start: none;
+      border-block-start: var(--line-width) solid var(--line);
+    }
+  }
+
+  @media (height < 30em) {
+    .workspace {
+      --board-table-width: var(--layout-table-short);
+      --shell-class: short;
+
+      grid-row: var(--layout-workspace-row);
+      padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    }
+
+    :root[data-editor-open='true'][data-touch-mode='browse'] {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr) var(--layout-short-dock);
+        grid-template-areas: 'board editor';
+      }
+
+      .board {
+        grid-template-areas:
+          'scale'
+          'canvas';
+        grid-template-columns: auto;
+      }
+
+      .board-corner,
+      .board-rows,
+      .board > .board-splitter {
+        display: none;
+      }
+    }
+
+    :root:is([data-touch-mode='select'], [data-touch-mode='link']) .inspector {
+      display: none;
+    }
+  }
+}
+
+@container app (width < 40em) {
+  @media (height >= 30em) {
+    .workspace,
+    :root[data-editor-open='true'] .workspace {
+      --shell-class: phone;
+
+      grid-row: var(--layout-workspace-row);
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-areas: 'board';
+    }
+
+    .phone-bar {
+      grid-row: var(--layout-phone-bar-row);
+    }
+
+    .board > .board-splitter {
+      display: none;
+    }
+
+    .board {
+      --board-panes: single;
+
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--header-height) max-content;
+    }
+
+    :root[data-mobile-pane='list'] {
+      .board {
+        grid-template-areas:
+          'corner'
+          'rows';
+      }
+
+      .board-scale,
+      .board-canvas {
+        display: none;
+      }
+    }
+
+    :root[data-mobile-pane='timeline'] {
+      .board {
+        grid-template-areas:
+          'scale'
+          'canvas';
+        grid-template-columns: auto;
+      }
+
+      .board-corner,
+      .board-rows {
+        display: none;
+      }
+    }
+
+    .board-corner,
+    .board-rows {
+      border-inline-end: none;
+    }
+
+    :root[data-editor-open='true'] .board {
+      padding-block-end: var(--sheet-block-size);
+      scroll-padding-block-end: calc(var(--sheet-block-size) + var(--layout-sheet-clearance));
+    }
+
+    .inspector {
+      position: absolute;
+      inset-block: auto 0;
+      inset-inline: 0;
+      z-index: var(--layout-layer-sheet);
+      max-block-size: var(--layout-full);
+      padding-block-end: 0;
+      border: none;
+      border-radius: var(--radius-l) var(--radius-l) 0 0;
+      box-shadow: var(--shadow-dialog);
+      grid-area: auto;
+    }
+
+    :root:is([data-touch-mode='select'], [data-touch-mode='link']) .inspector {
+      display: none;
+    }
+  }
+}
+
+body.is-dropping-files::after {
+  content: 'Drop to import';
+  position: fixed;
+  inset: var(--space-3);
+  z-index: var(--layout-layer-drop);
+  display: grid;
+  place-items: center;
+  border: var(--layout-drop-border) dashed var(--accent);
+  border-radius: var(--radius-l);
+  background: color-mix(
+    in oklch,
+    color-mix(in oklch, var(--surface-canvas) var(--layout-drop-scrim), transparent),
+    var(--accent) var(--layout-drop-tint)
+  );
+  color: var(--accent);
+  font-size: var(--text-l);
+  font-weight: var(--weight-semibold);
+  pointer-events: none;
+}
+
+:root:not([data-shell-class='phone']) .board-rows {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(var(--row-height) - var(--line-width)),
+    var(--line) calc(var(--row-height) - var(--line-width)) var(--row-height)
+  );
+}

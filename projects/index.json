@@ -1,0 +1,5 @@
+{
+  "format": "waterfall-catalog",
+  "version": 1,
+  "projects": ["lara-finance-app.json", "lara-grok-scout.json", "uae-house-admin.json"]
+}

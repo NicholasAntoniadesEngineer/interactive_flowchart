@@ -1,0 +1,79 @@
+:root {
+  --tooltip-max-inline: 22em;
+  --tooltip-arrow-size: 6px;
+  --tooltip-arrow-offset: calc(var(--tooltip-arrow-size) / -2);
+  --tooltip-arrow-turn: 45deg;
+  --tooltip-arrow-default: 50%;
+  --tooltip-rise: var(--space-1);
+  --tooltip-layer-mix: 6%;
+  --tooltip-hidden-opacity: 0;
+  --tooltip-shown-opacity: 1;
+}
+
+.tooltip {
+  position: fixed;
+  inset: auto;
+  left: var(--tooltip-x, 0);
+  top: var(--tooltip-y, 0);
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: min(var(--tooltip-max-inline), calc(100vw - var(--space-4)));
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  overflow: visible;
+  border: var(--line-width) solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: color-mix(in oklch, var(--surface-raised), var(--text-primary) var(--tooltip-layer-mix));
+  box-shadow: var(--shadow-popover);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-s);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  white-space: normal;
+  overflow-wrap: break-word;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: var(--tooltip-shown-opacity);
+  translate: 0 0;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--tooltip-arrow-x, var(--tooltip-arrow-default)) + var(--tooltip-arrow-offset));
+    inline-size: var(--tooltip-arrow-size);
+    block-size: var(--tooltip-arrow-size);
+    border: inherit;
+    background: inherit;
+    rotate: var(--tooltip-arrow-turn);
+  }
+
+  &[data-side='below']::before {
+    top: var(--tooltip-arrow-offset);
+    border-inline-end-color: transparent;
+    border-block-end-color: transparent;
+  }
+
+  &[data-side='above']::before {
+    bottom: var(--tooltip-arrow-offset);
+    border-inline-start-color: transparent;
+    border-block-start-color: transparent;
+  }
+
+  &:popover-open {
+    @starting-style {
+      opacity: var(--tooltip-hidden-opacity);
+      translate: 0 var(--tooltip-rise);
+    }
+  }
+
+  &[data-side='below']:popover-open {
+    @starting-style {
+      translate: 0 calc(var(--tooltip-rise) * -1);
+    }
+  }
+}

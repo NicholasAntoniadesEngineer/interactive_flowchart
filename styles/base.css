@@ -1,0 +1,139 @@
+:root {
+  --base-full: 100%;
+  --base-scrollbar-color: var(--line-strong);
+  --base-hidden-size: 1px;
+  --base-instant: 0s;
+  --base-hidden-clip: inset(50%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  block-size: var(--base-full);
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+body {
+  block-size: var(--base-full);
+  margin: 0;
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--font-query);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body > * {
+  font-size: var(--text-m);
+}
+
+@media screen {
+  :root,
+  :root:is([data-shell-class='phone'], [data-shell-class='short']) body {
+    background: var(--surface-toolbar);
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+h1 {
+  font-size: var(--text-xl);
+}
+
+h2 {
+  font-size: var(--text-l);
+}
+
+h3,
+h4 {
+  font-size: var(--text-m);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  display: block;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+::selection {
+  background: var(--surface-selected);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--base-scrollbar-color) transparent;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: var(--base-hidden-size);
+  block-size: var(--base-hidden-size);
+  overflow: hidden;
+  clip-path: var(--base-hidden-clip);
+  white-space: nowrap;
+}
+
+.numeric {
+  font-variant-numeric: var(--font-numeric-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: var(--base-instant) !important;
+    animation-duration: var(--base-instant) !important;
+  }
+}

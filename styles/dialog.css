@@ -1,0 +1,184 @@
+:root {
+  --dialog-inline-size: 26em;
+  --dialog-viewport-inline: 100vw;
+  --dialog-viewport-block: 100dvh;
+  --dialog-scrim-mix: 55%;
+  --dialog-offset: var(--space-2);
+  --dialog-hidden-opacity: 0;
+  --dialog-shown-opacity: 1;
+  --dialog-full: 100%;
+  --dialog-edge-gap: var(--space-6);
+  --dialog-sheet-offset: 100%;
+  --dialog-sheet-top-gap: var(--space-5);
+  --dialog-sheet-radius: var(--radius-l);
+  --dialog-safe-top: env(safe-area-inset-top);
+  --dialog-safe-bottom: env(safe-area-inset-bottom);
+  --dialog-safe-left: env(safe-area-inset-left);
+  --dialog-safe-right: env(safe-area-inset-right);
+  --dialog-room-inline: calc(
+    var(--dialog-viewport-inline) - var(--dialog-safe-left) - var(--dialog-safe-right) - var(--dialog-edge-gap)
+  );
+  --dialog-room-block: calc(
+    var(--dialog-viewport-block) - var(--dialog-safe-top) - var(--dialog-safe-bottom) - var(--dialog-edge-gap)
+  );
+  --dialog-sheet-block: calc(var(--dialog-viewport-block) - var(--dialog-safe-top) - var(--dialog-sheet-top-gap));
+  --dialog-pad: var(--space-5);
+  --dialog-pad-compact: var(--space-4);
+  --dialog-pad-short: var(--space-3);
+  --dialog-short-gap: var(--space-4);
+  --dialog-short-block: calc(
+    var(--dialog-viewport-block) - var(--dialog-safe-top) - var(--dialog-safe-bottom) - var(--dialog-short-gap)
+  );
+}
+
+.dialog {
+  box-sizing: border-box;
+  inset-block: var(--dialog-safe-top) var(--dialog-safe-bottom);
+  inset-inline: var(--dialog-safe-left) var(--dialog-safe-right);
+  inline-size: min(var(--dialog-inline-size), var(--dialog-room-inline));
+  max-block-size: var(--dialog-room-block);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-dialog);
+  opacity: var(--dialog-hidden-opacity);
+  translate: 0 var(--dialog-offset);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    translate var(--duration-base) var(--ease-out),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+
+  &:focus-visible {
+    box-shadow: var(--shadow-dialog);
+  }
+
+  &[open] {
+    opacity: var(--dialog-shown-opacity);
+    translate: 0 0;
+
+    @starting-style {
+      opacity: var(--dialog-hidden-opacity);
+      translate: 0 var(--dialog-offset);
+    }
+  }
+
+  &::backdrop {
+    background: color-mix(in oklch, var(--surface-canvas) var(--dialog-scrim-mix), transparent);
+    opacity: var(--dialog-hidden-opacity);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: var(--dialog-shown-opacity);
+
+    @starting-style {
+      opacity: var(--dialog-hidden-opacity);
+    }
+  }
+}
+
+.dialog-body {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--dialog-pad);
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: var(--text-l);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.dialog-message {
+  margin: 0;
+  white-space: pre-line;
+  color: var(--text-secondary);
+  font-size: var(--text-m);
+  line-height: var(--leading-normal);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+@media (pointer: coarse) {
+  .dialog .segmented {
+    block-size: auto;
+  }
+
+  .dialog .segmented-option {
+    min-block-size: var(--control-touch-size);
+  }
+
+  .dialog .check-label {
+    min-block-size: var(--control-touch-size);
+  }
+}
+
+@media (height < 30em) {
+  .dialog {
+    max-block-size: var(--dialog-short-block);
+  }
+
+  .dialog-body {
+    padding: var(--dialog-pad-short) var(--dialog-pad-compact);
+  }
+}
+
+@container app (width < 40em) {
+  .dialog {
+    inset-block-end: 0;
+    inset-inline: 0;
+    inline-size: var(--dialog-full);
+    max-inline-size: none;
+    max-block-size: var(--dialog-sheet-block);
+    margin: auto 0 0;
+    padding-inline: var(--dialog-safe-left) var(--dialog-safe-right);
+    border-inline: none;
+    border-block-end: none;
+    border-radius: var(--dialog-sheet-radius) var(--dialog-sheet-radius) 0 0;
+    translate: 0 var(--dialog-sheet-offset);
+
+    &[open] {
+      @starting-style {
+        translate: 0 var(--dialog-sheet-offset);
+      }
+    }
+  }
+
+  .dialog-body {
+    padding: var(--dialog-pad-compact);
+    padding-block-end: max(var(--dialog-pad-compact), calc(var(--dialog-safe-bottom) + var(--space-2)));
+  }
+
+  .confirm-dialog .dialog-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+
+    & > .button {
+      inline-size: var(--dialog-full);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog,
+  .dialog::backdrop {
+    transition: none;
+  }
+}
